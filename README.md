@@ -1,8 +1,12 @@
-# Chronic kidney disease (CKD) clinical analysis
+# Chronic kidney disease classification and stage analysis
 
-Of the 21,000 records in the training file, **5,256 (25.03%)** carry a CKD label. Almost half of those cases fall in stages 1–2. The [Power BI report](CKD%20Data%20analysis.pbix) shows how the stage counts vary across groups. The [Python notebook](Disease%20prediction%20analysis.ipynb) compares two models on how well they distinguish the five labels.
+Logistic regression achieved **96.56% accuracy** on the notebook’s evaluation split. The stage breakdown shows where the overall score falls short. For stage 4, random forest identified 85% of cases, compared with 77% for logistic regression.
 
-## What the dashboard shows
+[Power BI report](CKD%20Data%20analysis.pbix) · [Model comparison](Disease%20prediction%20analysis.ipynb) · [Training records](Training_CKD_dataset.csv)
+
+## How common are the labels in the training file?
+
+Of 21,000 records, 5,256 (25.03%) carry a CKD label. Nearly half of those fall in stages 1–2. The report lets readers compare groups by age and family history before reviewing the classifier results.
 
 Open the report in Power BI Desktop to filter by kidney health, hypertension, diabetes, smoking status or family history. The two static previews below recreate the report’s visuals using its original background and the [training data](Training_CKD_dataset.csv). The age table uses ten-year bands, with the last band ending at age 84.
 
@@ -18,7 +22,7 @@ The 40–49 group had the most records overall (3,361), while the 70–79 group 
 
 ![Counts by age and kidney health. Across all ages, 15,744 records were labelled healthy, 2,491 mild, 1,489 moderate, 856 severe and 420 kidney failure.](docs/age.jpg)
 
-## What the notebook found
+## Model evaluation
 
 The notebook checked 36 columns and found no missing values or duplicate rows. It split the training file into 14,700 rows for training and 6,300 for evaluation, using a random seed of 42. The separate [testing file](Testing_CKD_dataset.csv) was unused.
 
@@ -39,7 +43,7 @@ With three quarters of the records labelled healthy, overall accuracy can hide m
 | Severe CKD (stage 4) | 225 | 77% | 85% |
 | Kidney failure (stage 5) | 131 | 82% | 79% |
 
-Logistic regression scored higher overall. **Stage 4 was the exception.** Random forest identified 85% of stage 4 records, compared with 77% for logistic regression. It also made more false calls for mild CKD. Only 39% of its mild CKD predictions were correct, compared with 88% for logistic regression.
+Random forest’s higher stage 4 recall came alongside lower precision for mild CKD. Only 39% of its mild CKD predictions were correct, compared with 88% for logistic regression.
 
 **Evaluation caveat.** The saved notebook fits the scaler separately on the evaluation rows. For a cleaner comparison, fit it once on the training rows and use `sc.transform(X_test)` for evaluation. The figures above come from the saved run and do not establish clinical performance.
 
